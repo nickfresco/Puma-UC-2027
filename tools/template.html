@@ -203,7 +203,7 @@ function drawQ(){const s=$('#fSent').value,t=$('#fTema').value,m=$('#fSMedio').v
 $('#quotes').innerHTML=qs.map(c=>`<div class="q ${c.s}"><p>"${esc(c.t)}"</p><div class="m">@usuario · ${esc(c.medio)} · ${esc(c.tema)} · ${c.l.toLocaleString('es-CL')} me gusta</div></div>`).join('')||'<p class="small">Sin comentarios para este filtro.</p>';
 $('#qNote').textContent=`Se muestran hasta 24 comentarios ordenados por "me gusta". Por privacidad, los usuarios se muestran como @usuario. Se omiten los comentarios con groserías o solo emojis, pero sí cuentan en las cifras.`}
 ['#fSent','#fTema','#fSMedio'].forEach(s=>$(s).onchange=drawQ);drawQ();
-$('#foot').innerHTML=`<b>Fuentes:</b> ${esc(D.meta.fuentes)}<br><b>Corte:</b> ${esc(D.meta.corte)} · <b>Pendiente:</b> ${esc(D.meta.pendiente)}<br>Elaborado por ALTA Comunicación para PUMA Chile.`;
+$('#foot').innerHTML=`<b>Fuentes:</b> ${esc(D.meta.fuentes)}<br><b>Corte:</b> ${esc(D.meta.corte)}<br>Elaborado por ALTA Comunicación para PUMA Chile.`;
 </script>
 </body>
 </html>

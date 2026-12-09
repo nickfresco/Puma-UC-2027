@@ -15,8 +15,7 @@ alias = {}
 
 meta = dict(
     fuentes="Grilla de Clipping PUMA (Grilla PR v25), Simbiu MediaStation para TV y radio, y comentarios públicos de Instagram de los medios clipeados.",
-    corte="9 de diciembre de 2026",
-    pendiente="comentarios de TikTok, X y Facebook (requieren sesión iniciada); ediciones impresas del 10/12")
+    corte="9 de diciembre de 2026")
 D = dict(clipping=clip, comments=comments, convocados=convocados, alias=alias, meta=meta)
 html = (B / 'tools/template.html').read_text().replace('/*DATA*/', json.dumps(D, ensure_ascii=False).replace('</', '<\\/'))
 (B / 'index.html').write_text(html)
