@@ -20,7 +20,7 @@ header.hero::after{content:"";position:absolute;top:-20%;bottom:-20%;right:calc(
 .hero-crest{position:absolute;right:calc(12% + 40px);top:110px;height:230px;z-index:1;opacity:.95;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
 header.hero .wrap{position:relative;z-index:2;padding-bottom:0}
 .brandbar{display:flex;align-items:center;gap:18px;margin:0 0 34px}
-.brandbar img{display:block}.lg-puma{height:34px}.lg-uc{height:40px;background:#fff;padding:3px 6px;border-radius:3px}.lg-alta{height:22px;filter:brightness(0) invert(1)}
+.brandbar img{display:block}.lg-puma{height:34px}.lg-uc{height:50px}.lg-alta{height:22px;filter:brightness(0) invert(1)}
 .brandbar .sep{width:1px;height:30px;background:rgba(255,255,255,.45)}
 .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
 h1{font:400 66px/.98 "Bebas Neue",Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:10px 0 16px;max-width:700px}
@@ -29,7 +29,7 @@ h1 em{font-style:normal;color:#7fb0ff}
 .evt{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}
 .evt div{border-left:2px solid #7fb0ff;padding-left:10px}.evt b{display:block;font:400 26px/1 "Bebas Neue",sans-serif;letter-spacing:.03em}.evt span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .hero-strip{position:absolute;left:0;right:0;bottom:0;height:28px;background:var(--uc);overflow:hidden;white-space:nowrap;z-index:3;display:flex;align-items:center;font:600 10px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff}
-.hero-strip .mq{display:flex;animation:mq 40s linear infinite}.hero-strip span{flex:none;padding:0 28px 0 0}.hero-strip b{font-weight:700;font-size:12px;margin-right:8px}
+.hero-strip .mq{display:flex;animation:mq 40s linear infinite}.hero-strip img{flex:none;height:13px;margin:0 34px 0 0;filter:brightness(0) invert(1);opacity:.95}
 @keyframes mq{to{transform:translateX(-50%)}}
 nav.tabs{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
 nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-bottom:0}
@@ -76,7 +76,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-si
     <div class="brandbar">
       <img class="lg-puma" src="img/puma-white.png" alt="PUMA">
       <span class="sep"></span>
-      <img class="lg-uc" src="img/uc.png" alt="Universidad Católica">
+      <img class="lg-uc" src="img/uc-white.png" alt="Universidad Católica">
       <span class="sep"></span>
       <img class="lg-alta" src="img/alta.png" alt="ALTA Comunicación">
     </div>
@@ -96,7 +96,6 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-si
   <button data-v="cobertura">Cobertura</button>
   <button data-v="convocados">Convocados</button>
   <button data-v="social">Social listening</button>
-  <button data-v="learnings">Learnings</button>
 </div></nav>
 <main class="wrap">
 
@@ -105,8 +104,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-si
   <p class="lead" id="resLead"></p>
   <div class="grid g4" id="kpis"></div>
   <div class="grid g2" style="margin-top:16px">
-    <div class="card"><h3>Piezas por plataforma</h3><p class="sub">Total de piezas clipeadas</p><div id="byTipo"></div></div>
-    <div class="card"><h3>Piezas por medio</h3><p class="sub">Medios con más publicaciones</p><div id="byMedio"></div></div>
+    <div class="card"><h3>Notas o contenidos por plataforma</h3><p class="sub">Total de notas o contenidos clipeados</p><div id="byTipo"></div></div>
+    <div class="card"><h3>Notas o contenidos por medio</h3><p class="sub">Medios con más publicaciones</p><div id="byMedio"></div></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><h3>Tier de medios</h3><p class="sub">Distribución por relevancia</p><div id="byTier"></div></div>
@@ -115,7 +114,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-si
 </section>
 
 <section class="view" id="cobertura">
-  <div class="eyebrow">Cobertura</div><h2>Detalle de piezas</h2>
+  <div class="eyebrow">Cobertura</div><h2>Detalle de notas o contenidos</h2>
   <p class="lead">Todas las publicaciones registradas en la grilla de clipping de Puma. Los links de TV y radio llevan a Simbiu; las historias de Instagram, al pantallazo en Drive.</p>
   <div class="filters">
     <label>Plataforma<select id="fTipo"></select></label>
@@ -153,11 +152,6 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-si
   <p class="small" id="qNote"></p>
 </section>
 
-<section class="view" id="learnings">
-  <div class="eyebrow">Learnings</div><h2>Aprendizajes y próximos pasos</h2>
-  <div class="grid g2" id="learn"></div>
-</section>
-
 <footer id="foot"></footer>
 </main>
 <script>
@@ -168,15 +162,13 @@ const pct=(a,b)=>Math.round(a*100/b);
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id===b.dataset.v));window.scrollTo({top:$('nav.tabs').offsetTop})});
 function bars(el,rows,color){const mx=Math.max(...rows.map(r=>r[1]));$(el).innerHTML=rows.map(r=>`<div class="bar"><span>${esc(r[0])}</span><div class="t"><i style="width:${r[1]*100/mx}%;background:${color||'var(--uc)'}"></i></div><b class="num" style="text-align:right">${r[1]}</b></div>`).join('')}
 const R=D.clipping, C=D.comments, N=C.length;
-// strip
-const strip=[['Piezas',R.length],['Tier 1',R.filter(r=>r.tier==='Tier 1').length],['Medios',new Set(R.map(r=>r.medio)).size],['Comentarios analizados',N],['Mención en título','100%']].map(x=>`<span><b>${x[1]}</b>${x[0]}</span>`).join('')+'<span>PUMA × Universidad Católica · 90 años</span>';
-$('#mq').innerHTML=strip.repeat(4);
+$('#mq').innerHTML='<img src="img/alta.png" alt="">'.repeat(40);
 // resumen
 const medios=new Set(R.map(r=>r.medio)).size, t1=R.filter(r=>r.tier==='Tier 1').length;
 const sc={Negativo:0,Neutro:0,Positivo:0};C.forEach(c=>sc[c.s]++);
 const conv=D.convocados, pub=conv.filter(m=>R.some(r=>(D.alias[r.medio]||r.medio)===m));
-$('#resLead').textContent=`El lanzamiento sumó ${R.length} piezas en ${medios} medios. ${t1} son de Tier 1 y todas nombran la camiseta en el título. En redes, la conversación sobre el diseño fue mayoritariamente crítica.`;
-$('#kpis').innerHTML=[[R.length,'Piezas publicadas',`${medios} medios distintos`],[t1,'Piezas Tier 1',`${pct(t1,R.length)}% del total`],[`${pub.length}/${conv.length}`,'Convocados que publicaron',`${pct(pub.length,conv.length)}% de la convocatoria`],[pct(sc.Negativo,N)+'%','Comentarios negativos',`${N} comentarios en ${new Set(C.map(c=>c.medio)).size} posts de Instagram`,'neg']].map(k=>`<div class="card kpi ${k[3]||''}"><div class="lbl">${k[1]}</div><div class="big">${k[0]}</div><p>${k[2]}</p></div>`).join('');
+$('#resLead').textContent=`El lanzamiento sumó ${R.length} notas o contenidos en ${medios} medios. ${t1} son de Tier 1 y todas nombran la camiseta en el título. En redes, la conversación sobre el diseño fue mayoritariamente crítica.`;
+$('#kpis').innerHTML=[[R.length,'Notas o contenidos publicados',`${medios} medios distintos`],[t1,'Notas o contenidos Tier 1',`${pct(t1,R.length)}% del total`],[`${pub.length}/${conv.length}`,'Convocados que publicaron',`${pct(pub.length,conv.length)}% de la convocatoria`],[pct(sc.Negativo,N)+'%','Comentarios negativos',`${N} comentarios en ${new Set(C.map(c=>c.medio)).size} posts de Instagram`,'neg']].map(k=>`<div class="card kpi ${k[3]||''}"><div class="lbl">${k[1]}</div><div class="big">${k[0]}</div><p>${k[2]}</p></div>`).join('');
 bars('#byTipo',cnt(R,'tipo'));bars('#byMedio',cnt(R,'medio').slice(0,10));bars('#byTier',cnt(R,'tier').sort());
 const stack=(o,n)=>`<div class="stack">${['Negativo','Neutro','Positivo'].map(k=>`<i title="${k}: ${o[k]}" style="width:${o[k]*100/n}%;background:var(--${k.slice(0,3).toLowerCase()})"></i>`).join('')}</div>`;
 $('#sentSub').textContent=`${N} comentarios de usuarios en publicaciones de los medios clipeados`;
@@ -188,12 +180,12 @@ const opts=(el,vals)=>{$(el).innerHTML='<option value="">Todos</option>'+vals.ma
 opts('#fTipo',[...new Set(R.map(r=>r.tipo))].sort());opts('#fMedio',[...new Set(R.map(r=>r.medio))].sort());opts('#fTier',[...new Set(R.map(r=>r.tier))].sort());
 function drawCob(){const t=$('#fTipo').value,m=$('#fMedio').value,ti=$('#fTier').value;const rs=R.filter(r=>(!t||r.tipo===t)&&(!m||r.medio===m)&&(!ti||r.tier===ti));
 $('#tblCob').innerHTML=rs.map(r=>`<tr><td>${esc(r.fecha)}</td><td><b>${esc(r.medio)}</b>${r.usuario?`<div class="small">${esc(r.usuario)}</div>`:''}</td><td>${esc(r.tipo)}${r.historia?' <span class="tag">historia</span>':''}${r.duracion?`<div class="small">${esc(r.duracion)}</div>`:''}</td><td>${esc(r.titulo)}</td><td><span class="tag">${esc(r.tier)}</span></td><td><a href="${esc(r.link)}" target="_blank" rel="noopener">Ver</a></td></tr>`).join('');
-$('#cobCount').textContent=`${rs.length} de ${R.length} piezas`}
+$('#cobCount').textContent=`${rs.length} de ${R.length} notas o contenidos`}
 ['#fTipo','#fMedio','#fTier'].forEach(s=>$(s).onchange=drawCob);drawCob();
 // convocados
 const by=m=>R.filter(r=>(D.alias[r.medio]||r.medio)===m);
-$('#convLead').textContent=`De los ${conv.length} medios convocados, ${pub.length} publicaron (${pub.reduce((a,m)=>a+by(m).length,0)} piezas). Otros ${R.filter(r=>!conv.includes(D.alias[r.medio]||r.medio)).length} piezas vinieron de medios no convocados.`;
-$('#convSi').innerHTML=pub.map(m=>[m,by(m)]).sort((a,b)=>b[1].length-a[1].length).map(([m,rs])=>`<tr><td><b>${esc(m)}</b><div class="small">${[...new Set(rs.map(r=>r.tipo))].join(' · ')}</div></td><td class="num"><span class="tag ok">${rs.length} pieza${rs.length>1?'s':''}</span></td></tr>`).join('');
+$('#convLead').textContent=`De los ${conv.length} medios convocados, ${pub.length} publicaron (${pub.reduce((a,m)=>a+by(m).length,0)} notas o contenidos). Otras ${R.filter(r=>!conv.includes(D.alias[r.medio]||r.medio)).length} notas o contenidos vinieron de medios no convocados.`;
+$('#convSi').innerHTML=pub.map(m=>[m,by(m)]).sort((a,b)=>b[1].length-a[1].length).map(([m,rs])=>`<tr><td><b>${esc(m)}</b><div class="small">${[...new Set(rs.map(r=>r.tipo))].join(' · ')}</div></td><td class="num"><span class="tag ok">${rs.length} ${rs.length>1?'notas o contenidos':'nota o contenido'}</span></td></tr>`).join('');
 $('#convNo').innerHTML=conv.filter(m=>!pub.includes(m)).map(m=>`<tr><td>${esc(m)}</td><td class="num"><span class="tag no">Sin registro</span></td></tr>`).join('');
 const ex={};R.filter(r=>!conv.includes(D.alias[r.medio]||r.medio)).forEach(r=>{(ex[r.medio]=ex[r.medio]||[]).push(r)});
 $('#convExtra').innerHTML=Object.entries(ex).map(([m,rs])=>`<tr><td><b>${esc(m)}</b></td><td>${rs.map(r=>esc(r.tipo)).join(' · ')}</td><td class="num">${rs.length}</td></tr>`).join('');
@@ -211,8 +203,6 @@ function drawQ(){const s=$('#fSent').value,t=$('#fTema').value,m=$('#fSMedio').v
 $('#quotes').innerHTML=qs.map(c=>`<div class="q ${c.s}"><p>"${esc(c.t)}"</p><div class="m">@usuario · ${esc(c.medio)} · ${esc(c.tema)} · ${c.l.toLocaleString('es-CL')} me gusta</div></div>`).join('')||'<p class="small">Sin comentarios para este filtro.</p>';
 $('#qNote').textContent=`Se muestran hasta 24 comentarios ordenados por "me gusta". Por privacidad, los usuarios se muestran como @usuario. Se omiten los comentarios con groserías o solo emojis, pero sí cuentan en las cifras.`}
 ['#fSent','#fTema','#fSMedio'].forEach(s=>$(s).onchange=drawQ);drawQ();
-// learnings
-$('#learn').innerHTML=D.learnings.map(l=>`<div class="find ${l.r?'r':''}"><h3>${esc(l.h)}</h3><p>${esc(l.p)}</p></div>`).join('');
 $('#foot').innerHTML=`<b>Fuentes:</b> ${esc(D.meta.fuentes)}<br><b>Corte:</b> ${esc(D.meta.corte)} · <b>Pendiente:</b> ${esc(D.meta.pendiente)}<br>Elaborado por ALTA Comunicación para PUMA Chile.`;
 </script>
 </body>
