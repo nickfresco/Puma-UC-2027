@@ -96,6 +96,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-si
   <button data-v="cobertura">Cobertura</button>
   <button data-v="convocados">Convocados</button>
   <button data-v="social">Social listening</button>
+  <button data-v="puma">Menciones a Puma</button>
 </div></nav>
 <main class="wrap">
 
@@ -143,12 +144,6 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-si
     <div class="card"><h3>Temas de la conversación</h3><p class="sub">Número de comentarios por tema</p><div id="temas"></div></div>
     <div class="card"><h3>Sentimiento por medio</h3><p class="sub">Comentarios en la publicación de cada medio</p><div id="sentMedio"></div><div class="legend"><span style="--c:var(--neg)">Negativo</span><span style="--c:var(--neu)">Neutro</span><span style="--c:var(--pos)">Positivo</span></div></div>
   </div>
-  <div class="card" style="margin-top:16px;border-top-color:#141417">
-    <h3>Comentarios que nombran a Puma</h3>
-    <p class="sub" id="pumaSub"></p>
-    <div class="quotes" id="pumaQ"></div>
-    <p class="small" id="pumaNote" style="margin-top:12px"></p>
-  </div>
   <div class="filters" style="margin-top:24px">
     <label>Sentimiento<select id="fSent"></select></label>
     <label>Tema<select id="fTema"></select></label>
@@ -156,6 +151,23 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-si
   </div>
   <div class="quotes" id="quotes"></div>
   <p class="small" id="qNote"></p>
+</section>
+
+<section class="view" id="puma">
+  <div class="eyebrow">Social listening · Marca</div><h2>Comentarios que nombran a Puma</h2>
+  <p class="lead" id="pumaLead"></p>
+  <div class="grid g4" id="pumaKpis"></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>De la conversación total a Puma</h3><p class="sub">Cuántos comentarios llegan a hablar del diseño y de la marca</p><div id="pumaFunnel"></div></div>
+    <div class="card"><h3>Qué le reclaman a Puma</h3><p class="sub">Comentarios que nombran a Puma, agrupados por reclamo</p><div id="pumaTemas"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Dónde aparecen</h3><p class="sub">Comentarios que nombran a Puma, por medio</p><div id="pumaMedios"></div></div>
+    <div class="card panel"><h3>Lectura</h3><p id="pumaRead" style="margin:0"></p></div>
+  </div>
+  <h3 style="margin:28px 0 12px">Los comentarios</h3>
+  <div class="quotes" id="pumaQ"></div>
+  <p class="small" style="margin-top:12px">Ordenados por "me gusta". Por privacidad, los usuarios se muestran como @usuario; las groserías aparecen con asteriscos.</p>
 </section>
 
 <footer id="foot"></footer>
@@ -212,11 +224,17 @@ $('#qNote').textContent=`Se muestran hasta 24 comentarios ordenados por "me gust
 // puma
 const isP=c=>/puma/i.test(c.t), isInd=c=>!isP(c)&&/diseñ|creativ|\bmarcas?\b|under armour|nike|adidas/i.test(c.t);
 const P=C.filter(isP).sort((a,b)=>b.l-a.l), PL=P.reduce((a,c)=>a+c.l,0), PN=P.filter(c=>c.s==='Negativo').length, IND=C.filter(isInd).length;
+const PM=[...new Set(P.map(c=>c.medio))];
 const mask=t=>t.replace(/\b(cagando|mierda|wea|ql|culiao)\b/gi,w=>w[0]+'*'.repeat(w.length-1));
-$('#pumaSub').textContent=`${P.length} comentarios mencionan a Puma por su nombre (${pct(P.length,N)}% del total). ${PN===P.length?'Todos son negativos':PN+' son negativos'} y suman ${PL.toLocaleString('es-CL')} me gusta. Medios: ${[...new Set(P.map(c=>c.medio))].join(', ')}.`;
-$('#pumaQ').innerHTML=P.map(c=>`<div class="q ${c.s}"><p>"${esc(mask(c.t))}"</p><div class="m">@usuario · ${esc(c.medio)} · ${c.l.toLocaleString('es-CL')} me gusta</div></div>`).join('');
-$('#pumaNote').textContent=`Lo que reclaman: falta de esfuerzo, creatividad y pasión en el diseño, y que el único cambio visible sería el reemplazo del logo de Under Armour por el de Puma. Otros ${IND} comentarios critican el diseño, a "los diseñadores" o a "las marcas" sin nombrar a Puma (por ejemplo: "Pónganle un poquito más de creatividad por favor", 149 me gusta en RedGol).`;
-
+const rec=c=>/logo/i.test(c.t)?'Solo cambió el logo':/esfuerzo|flojo|pasi[oó]n|voluntad/i.test(c.t)?'Falta de esfuerzo o pasión':/creativ|imaginaci|dise[ñn]o/i.test(c.t)?'Falta de creatividad en el diseño':'Crítica general a la marca';
+$('#pumaLead').textContent=`De los ${N} comentarios analizados, ${P.length} nombran a Puma directamente. Son pocos, pero ${PN===P.length?'todos':PN} son negativos y responsabilizan a la marca de que la camiseta se vea igual a las anteriores.`;
+$('#pumaKpis').innerHTML=[[P.length,'Comentarios que nombran a Puma',`${pct(P.length,N)}% de los ${N} comentarios`],[pct(PN,P.length)+'%','Negativos',`${PN} de ${P.length}`,'neg'],[PL,'Me gusta acumulados',`El más votado: ${P[0].l} en ${esc(P[0].medio)}`],[PM.length,'Medios',PM.join(' · ')]].map(k=>`<div class="card kpi ${k[3]||''}"><div class="lbl">${k[1]}</div><div class="big">${k[0]}</div><p>${k[2]}</p></div>`).join('');
+const fun=[['Comentarios analizados',N,'var(--neu)'],['Critican el diseño o la marca',IND+P.length,'#7a8bb0'],['Nombran a Puma',P.length,'#141417']];
+$('#pumaFunnel').innerHTML=fun.map(f=>`<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${f[0]}</span><b>${f[1]} <span class="small">(${pct(f[1],N)}%)</span></b></div><div style="height:22px;background:var(--panel);border-radius:3px;overflow:hidden"><i style="display:block;height:100%;width:${Math.max(f[1]*100/N,1.5)}%;background:${f[2]}"></i></div></div>`).join('');
+bars('#pumaTemas',cnt(P.map(c=>({r:rec(c)})),'r'),'#141417');
+bars('#pumaMedios',cnt(P,'medio'),'var(--uc)');
+$('#pumaRead').innerHTML=`Las menciones a Puma son una parte chica de la conversación (${pct(P.length,N)}%), que se centró más en el humor ("Antes/Antes", el refri). Pero cuando aparece la marca, el mensaje es uno solo: <b>falta de esfuerzo y creatividad</b>. Otros ${IND} comentarios hacen la misma crítica al diseño, a "los diseñadores" o a "las marcas" sin nombrar a Puma. El más votado de esos es "Pónganle un poquito más de creatividad por favor" (149 me gusta en RedGol).`;
+$('#pumaQ').innerHTML=P.map(c=>`<div class="q ${c.s}"><p>"${esc(mask(c.t))}"</p><div class="m">@usuario · ${esc(c.medio)} · ${esc(rec(c))} · ${c.l.toLocaleString('es-CL')} me gusta</div></div>`).join('');
 $('#foot').innerHTML=`<b>Fuentes:</b> ${esc(D.meta.fuentes)}<br><b>Corte:</b> ${esc(D.meta.corte)}<br>Elaborado por ALTA Comunicación para PUMA Chile.`;
 </script>
 </body>
