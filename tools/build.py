@@ -11,11 +11,11 @@ convocados = ["La Tercera", "RedGol", "Mundo Cracks", "CNN Chile", "TVN", "CHV",
               "Radio ADN", "Bolavip", "Minuto 90", "Frecuencia Cruzada", "Dap Media", "DLT", "En Cancha", "BioBio",
               "LUN", "Emol", "La Cuarta", "Somos la Cábala", "DirecTV", "DSports", "Red Noticias Chile",
               "Radio Sports", "Señal Deportiva", "Canal 13", "Cooperativa"]
-alias = {}
+alias = {"Radio Biobío": "BioBio"}
 
 meta = dict(
-    fuentes="Grilla de Clipping PUMA (Grilla PR v25), Simbiu MediaStation para TV y radio, y comentarios públicos de Instagram de los medios clipeados.",
-    corte="9 de diciembre de 2026")
+    fuentes="Grilla de Clipping PUMA (Grilla PR v25), Simbiu MediaStation para TV, radio e impresos, y comentarios públicos de Instagram de los medios clipeados.",
+    corte="10 de diciembre de 2026")
 D = dict(clipping=clip, comments=comments, convocados=convocados, alias=alias, meta=meta)
 html = (B / 'tools/template.html').read_text().replace('/*DATA*/', json.dumps(D, ensure_ascii=False).replace('</', '<\\/'))
 (B / 'index.html').write_text(html)
