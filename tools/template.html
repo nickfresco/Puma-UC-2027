@@ -330,8 +330,8 @@ const R=D.clipping, C=D.comments, N=C.length;C.forEach(c=>c.src=c.medio+' · '+c
 const medios=new Set(R.map(r=>r.medio)).size, t1=R.filter(r=>r.tier==='Tier 1').length;
 const sc={Negativo:0,Neutro:0,Positivo:0};C.forEach(c=>sc[c.s]++);
 const conv=D.convocados, pub=conv.filter(m=>R.some(r=>(D.alias[r.medio]||r.medio)===m));
-$('#resLead').textContent=`El lanzamiento sumó ${R.length} notas o contenidos en ${medios} medios. ${t1} son de Tier 1 y todas nombran la camiseta en el título. En redes, la conversación sobre el diseño fue mayoritariamente crítica.`;
-$('#kpis').innerHTML=[[R.length,'Notas o contenidos publicados',`${medios} medios distintos`],[t1,'Notas o contenidos Tier 1',`${pct(t1,R.length)}% del total`],[`${pub.length}/${conv.length}`,'Convocados que publicaron',`${pct(pub.length,conv.length)}% de la convocatoria`],[pct(sc.Negativo,N)+'%','Comentarios negativos',`${N.toLocaleString('es-CL')} comentarios en ${NP} publicaciones`,'neg']].map(k=>`<div class="score ${k[3]||''}"><div class="big">${k[0]}</div><div class="lbl">${k[1]}<small>${k[2]}</small></div></div>`).join('');
+$('#resLead').textContent=`El lanzamiento sumó ${R.length} notas o contenidos en ${medios} medios. ${t1} son de Tier 1 y todas nombran la camiseta en el título. En redes, las publicaciones de los medios sumaron ${N.toLocaleString('es-CL')} comentarios; el detalle del sentimiento está en Social listening.`;
+$('#kpis').innerHTML=[[R.length,'Notas o contenidos publicados',`${medios} medios distintos`],[t1,'Notas o contenidos Tier 1',`${pct(t1,R.length)}% del total`],[`${pub.length}/${conv.length}`,'Convocados que publicaron',`${pct(pub.length,conv.length)}% de la convocatoria`],[N.toLocaleString('es-CL'),'Comentarios en redes',`en ${NP} publicaciones de medios`]].map(k=>`<div class="score ${k[3]||''}"><div class="big">${k[0]}</div><div class="lbl">${k[1]}<small>${k[2]}</small></div></div>`).join('');
 bars('#byTipo',cnt(R,'tipo'));bars('#byMedio',cnt(R,'medio').slice(0,10));bars('#byTier',cnt(R,'tier').sort());
 const stack=(o,n)=>`<div class="stack">${['Negativo','Neutro','Positivo'].map(k=>`<i title="${k}: ${o[k]}" style="width:${o[k]*100/n}%;background:var(--${k.slice(0,3).toLowerCase()})"></i>`).join('')}</div>`;
 $('#sentSub').textContent=`${N} comentarios de usuarios en publicaciones de los medios clipeados`;
@@ -383,10 +383,10 @@ $('#pumaRead').innerHTML=`Las menciones a Puma son una parte chica de la convers
 $('#pumaQ').innerHTML=P.map(c=>`<div class="q ${c.s}"><p>"${esc(mask(c.t))}"</p><div class="m">@usuario · ${esc(c.src)} · ${esc(rec(c))} · ${c.l.toLocaleString('es-CL')} me gusta</div></div>`).join('');
 
 // dato destacado + secuencia por día
-(()=>{const fx=pct(sc.Negativo,N), top=themes[0];
-$('#fxNum').innerHTML=`${fx}<small>%</small>`;
-$('#fxSay').textContent=`de ${N.toLocaleString('es-CL')} comentarios fueron negativos`;
-$('#fxTxt').textContent=`El tema principal fue ${top[0].toLowerCase().replace(/"/g,"").split(" / ")[0].replace(/^/,"«")}» (${pct(top[1],N)}%). En paralelo, la prensa sumó ${R.length} notas o contenidos, ${pct(t1,R.length)}% en medios Tier 1.`;
+(()=>{const d9=R.filter(r=>r.fecha==='9/12/2026').length;
+$('#fxNum').innerHTML=`${pct(d9,R.length)}<small>%</small>`;
+$('#fxSay').textContent=`de la cobertura salió el mismo día del lanzamiento`;
+$('#fxTxt').textContent=`${d9} de ${R.length} notas o contenidos se publicaron el 9 de diciembre. ${pct(t1,R.length)}% salió en medios Tier 1 y ${pub.length} de los ${conv.length} medios convocados publicaron.`;
 const key=s=>s.split('/').reverse().map(x=>x.padStart(2,'0')).join('');
 const dias=[...new Set(R.map(r=>r.fecha))].sort((a,b)=>key(a)<key(b)?-1:1);
 const pc={Instagram:'#8db8ff',TikTok:'#5b8fe6',X:'#3a6fd0',Facebook:'#2a58b0',Web:'#ffffff',TV:'#d6202a',Radio:'#f08a8f',Print:'#b9bcc3'};
