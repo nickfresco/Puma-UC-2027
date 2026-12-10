@@ -4,7 +4,7 @@ import json, pathlib
 B = pathlib.Path(__file__).parent.parent
 clip = json.loads((B / 'data/clipping.json').read_text())
 com = json.loads((B / 'tools/comments_classified.json').read_text())
-comments = [dict(medio=c['medio'], plat=c['plat'], t=c['t'], l=c['l'], s=c['s'], tema=c['tema']) for c in com]
+comments = [dict(medio=c['medio'], plat=c['plat'], t=c['t'], l=c['l'], s=c['s'], tema=c['tema'], f=c.get('f', '')) for c in com]
 (B / 'data/comments.json').write_text(json.dumps(comments, ensure_ascii=False, indent=0))
 
 convocados = ["La Tercera", "RedGol", "Mundo Cracks", "CNN Chile", "TVN", "CHV", "TNT Sports", "Mega", "ESPN",
@@ -14,8 +14,9 @@ convocados = ["La Tercera", "RedGol", "Mundo Cracks", "CNN Chile", "TVN", "CHV",
 alias = {"Radio Biobío": "BioBio"}
 
 meta = dict(
-    fuentes="Grilla de Clipping PUMA (Grilla PR v25), Simbiu MediaStation para TV, radio e impresos, y comentarios públicos de Instagram de los medios clipeados.",
-    corte="10 de diciembre de 2026")
+    fuentes="Grilla de Clipping PUMA (Grilla PR v25), Simbiu MediaStation para TV, radio e impresos, y comentarios públicos de Instagram de los medios clipeados (comentarios principales, revisados el 10 de diciembre de 2026).",
+    corte="10 de diciembre de 2026",
+    sorteos=dict(posts=2, comentarios=1379, likes=1920, medios="Frecuencia Cruzada y Minuto 90"))
 D = dict(clipping=clip, comments=comments, convocados=convocados, alias=alias, meta=meta)
 html = (B / 'tools/template.html').read_text().replace('/*DATA*/', json.dumps(D, ensure_ascii=False).replace('</', '<\\/'))
 (B / 'index.html').write_text(html)
