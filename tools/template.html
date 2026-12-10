@@ -342,7 +342,7 @@ $('#convLead').textContent=`De los ${conv.length} medios convocados, ${pub.lengt
 $('#convSi').innerHTML=pub.map(m=>[m,by(m)]).sort((a,b)=>b[1].length-a[1].length).map(([m,rs])=>`<tr><td><b>${esc(m)}</b><div class="small">${[...new Set(rs.map(r=>r.tipo))].join(' · ')}</div></td><td class="num"><span class="tag ok">${rs.length} ${rs.length>1?'notas o contenidos':'nota o contenido'}</span></td></tr>`).join('');
 $('#convNo').innerHTML=conv.filter(m=>!pub.includes(m)).map(m=>`<tr><td>${esc(m)}</td><td class="num"><span class="tag no">Sin registro</span></td></tr>`).join('');
 const ex={};R.filter(r=>!conv.includes(D.alias[r.medio]||r.medio)).forEach(r=>{(ex[r.medio]=ex[r.medio]||[]).push(r)});
-$('#convExtra').innerHTML=Object.entries(ex).map(([m,rs])=>`<tr><td><b>${esc(m)}</b></td><td>${rs.map(r=>esc(r.tipo)).join(' · ')}</td><td class="num">${rs.length}</td></tr>`).join('');
+$('#convExtra').innerHTML=Object.entries(ex).map(([m,rs])=>`<tr><td><b>${esc(m)}</b></td><td>${[...new Set(rs.map(r=>esc(r.tipo)))].join(' · ')}</td><td class="num">${rs.length}</td></tr>`).join('');
 // social
 const themes=cnt(C,'tema');
 $('#socLead').textContent=`Revisamos ${N.toLocaleString('es-CL')} comentarios públicos en ${NP} publicaciones de medios clipeados (${PLS}). Cada uno se clasificó por sentimiento y tema. La reacción dominante fue que la camiseta "es la misma de siempre", seguida por críticas a la falta de esfuerzo en el diseño de Puma y bromas sobre el frío de la presentación.`;
@@ -381,7 +381,7 @@ return `<article class="clip"><a class="ph" href="${esc(r.link)}" target="_blank
 <div class="cap"><div class="meta"><b>${esc(r.medio)}</b><span>${esc(r.fecha.replace('/2026',''))}</span></div><div class="tt">${esc(r.titulo)}</div><p class="ok">${esc(g.check)}</p>
 <div class="lk"><a href="${esc(r.link)}" target="_blank" rel="noopener">Ver original ↗</a><span class="small">${esc(r.tier)}</span></div></div></article>`};
 const slot=`<div class="slot"><h3>Espacio reservado: radio</h3>Las 8 menciones en radio no tienen imagen. Aquí puede ir el audio de Simbiu o una tarjeta con la cita al aire.</div>`;
-const isSoc=t=>['Instagram','TikTok','X','Facebook'].includes(t);
+const isSoc=t=>['Instagram','TikTok','X','Facebook','YouTube'].includes(t);
 const draw=t=>{$('#gal').innerHTML=G.filter(g=>!t||g.r.tipo===t||(t==='Redes'&&isSoc(g.r.tipo))).map(card).join('')+(!t?slot:'')};
 const ch=[['','Todo'],['Web','Web'],['TV','TV'],['Print','Prensa'],['Redes','Redes sociales']];
 $('#galChips').innerHTML=ch.map(([v,l],i)=>`<button data-t="${v}" class="${i?'':'on'}">${l}</button>`).join('');
