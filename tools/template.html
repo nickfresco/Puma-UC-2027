@@ -142,7 +142,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-si
   <p class="small" id="socSorteo" style="margin-top:12px"></p>
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><h3>Temas de la conversación</h3><p class="sub">Número de comentarios por tema</p><div id="temas"></div></div>
-    <div class="card"><h3>Sentimiento por medio</h3><p class="sub">Comentarios en la publicación de cada medio</p><div id="sentMedio"></div><div class="legend"><span style="--c:var(--neg)">Negativo</span><span style="--c:var(--neu)">Neutro</span><span style="--c:var(--pos)">Positivo</span></div></div>
+    <div class="card"><h3>Sentimiento por publicación</h3><p class="sub">Comentarios en cada publicación, por medio y red social</p><div id="sentMedio"></div><div class="legend"><span style="--c:var(--neg)">Negativo</span><span style="--c:var(--neu)">Neutro</span><span style="--c:var(--pos)">Positivo</span></div></div>
   </div>
   <div class="filters" style="margin-top:24px">
     <label>Sentimiento<select id="fSent"></select></label>
@@ -162,7 +162,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-si
     <div class="card"><h3>Qué le reclaman a Puma</h3><p class="sub">Comentarios que nombran a Puma, agrupados por reclamo</p><div id="pumaTemas"></div></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
-    <div class="card"><h3>Dónde aparecen</h3><p class="sub">Comentarios que nombran a Puma, por medio</p><div id="pumaMedios"></div></div>
+    <div class="card"><h3>Dónde aparecen</h3><p class="sub">Comentarios que nombran a Puma, por medio y red social</p><div id="pumaMedios"></div></div>
     <div class="card panel"><h3>Lectura</h3><p id="pumaRead" style="margin:0"></p></div>
   </div>
   <h3 style="margin:28px 0 12px">Los comentarios</h3>
@@ -179,14 +179,14 @@ const cnt=(a,k)=>{const m={};a.forEach(x=>{m[x[k]]=(m[x[k]]||0)+1});return Objec
 const pct=(a,b)=>Math.round(a*100/b);
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id===b.dataset.v));window.scrollTo({top:$('nav.tabs').offsetTop})});
 function bars(el,rows,color){const mx=Math.max(...rows.map(r=>r[1]));$(el).innerHTML=rows.map(r=>`<div class="bar"><span>${esc(r[0])}</span><div class="t"><i style="width:${r[1]*100/mx}%;background:${color||'var(--uc)'}"></i></div><b class="num" style="text-align:right">${r[1]}</b></div>`).join('')}
-const R=D.clipping, C=D.comments, N=C.length;
+const R=D.clipping, C=D.comments, N=C.length;C.forEach(c=>c.src=c.medio+' · '+c.plat);const NP=new Set(C.map(c=>c.src)).size, PLS=Object.entries(C.reduce((o,c)=>(o[c.plat]=(o[c.plat]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]).map(p=>p[0]).join(', ');
 $('#mq').innerHTML='<img src="img/alta.png" alt="">'.repeat(40);
 // resumen
 const medios=new Set(R.map(r=>r.medio)).size, t1=R.filter(r=>r.tier==='Tier 1').length;
 const sc={Negativo:0,Neutro:0,Positivo:0};C.forEach(c=>sc[c.s]++);
 const conv=D.convocados, pub=conv.filter(m=>R.some(r=>(D.alias[r.medio]||r.medio)===m));
 $('#resLead').textContent=`El lanzamiento sumó ${R.length} notas o contenidos en ${medios} medios. ${t1} son de Tier 1 y todas nombran la camiseta en el título. En redes, la conversación sobre el diseño fue mayoritariamente crítica.`;
-$('#kpis').innerHTML=[[R.length,'Notas o contenidos publicados',`${medios} medios distintos`],[t1,'Notas o contenidos Tier 1',`${pct(t1,R.length)}% del total`],[`${pub.length}/${conv.length}`,'Convocados que publicaron',`${pct(pub.length,conv.length)}% de la convocatoria`],[pct(sc.Negativo,N)+'%','Comentarios negativos',`${N} comentarios en ${new Set(C.map(c=>c.medio)).size} posts de Instagram`,'neg']].map(k=>`<div class="card kpi ${k[3]||''}"><div class="lbl">${k[1]}</div><div class="big">${k[0]}</div><p>${k[2]}</p></div>`).join('');
+$('#kpis').innerHTML=[[R.length,'Notas o contenidos publicados',`${medios} medios distintos`],[t1,'Notas o contenidos Tier 1',`${pct(t1,R.length)}% del total`],[`${pub.length}/${conv.length}`,'Convocados que publicaron',`${pct(pub.length,conv.length)}% de la convocatoria`],[pct(sc.Negativo,N)+'%','Comentarios negativos',`${N.toLocaleString('es-CL')} comentarios en ${NP} publicaciones`,'neg']].map(k=>`<div class="card kpi ${k[3]||''}"><div class="lbl">${k[1]}</div><div class="big">${k[0]}</div><p>${k[2]}</p></div>`).join('');
 bars('#byTipo',cnt(R,'tipo'));bars('#byMedio',cnt(R,'medio').slice(0,10));bars('#byTier',cnt(R,'tier').sort());
 const stack=(o,n)=>`<div class="stack">${['Negativo','Neutro','Positivo'].map(k=>`<i title="${k}: ${o[k]}" style="width:${o[k]*100/n}%;background:var(--${k.slice(0,3).toLowerCase()})"></i>`).join('')}</div>`;
 $('#sentSub').textContent=`${N} comentarios de usuarios en publicaciones de los medios clipeados`;
@@ -209,17 +209,17 @@ const ex={};R.filter(r=>!conv.includes(D.alias[r.medio]||r.medio)).forEach(r=>{(
 $('#convExtra').innerHTML=Object.entries(ex).map(([m,rs])=>`<tr><td><b>${esc(m)}</b></td><td>${rs.map(r=>esc(r.tipo)).join(' · ')}</td><td class="num">${rs.length}</td></tr>`).join('');
 // social
 const themes=cnt(C,'tema');
-$('#socLead').textContent=`Revisamos ${N} comentarios públicos en ${new Set(C.map(c=>c.medio)).size} publicaciones de Instagram de medios clipeados. Cada uno se clasificó por sentimiento y tema. La reacción dominante fue que la camiseta "es la misma de siempre", seguida por críticas a la falta de esfuerzo en el diseño de Puma y bromas sobre el frío de la presentación.`;
+$('#socLead').textContent=`Revisamos ${N.toLocaleString('es-CL')} comentarios públicos en ${NP} publicaciones de medios clipeados (${PLS}). Cada uno se clasificó por sentimiento y tema. La reacción dominante fue que la camiseta "es la misma de siempre", seguida por críticas a la falta de esfuerzo en el diseño de Puma y bromas sobre el frío de la presentación.`;
 const so=D.meta.sorteos;if(so)$('#socSorteo').innerHTML=`<b>Sorteos:</b> además, los sorteos de la camiseta en ${esc(so.medios)} sumaron ${so.comentarios.toLocaleString('es-CL')} comentarios y ${so.likes.toLocaleString('es-CL')} me gusta en ${so.posts} publicaciones. Son participaciones (etiquetas a amigos y mensajes de apoyo al club), por eso no entran en el análisis de sentimiento.`;
 const topC=[...C].sort((a,b)=>b.l-a.l)[0];
-$('#socKpis').innerHTML=[[N,'Comentarios analizados',`Instagram · ${new Set(C.map(c=>c.medio)).size} publicaciones`],[pct(sc.Negativo,N)+'%','Negativos',sc.Negativo+' comentarios','neg'],[pct(themes[0][1],N)+'%','"Es la misma de siempre"','Tema principal'],[topC.l.toLocaleString('es-CL'),'Me gusta del comentario top',`"${esc(topC.t)}" · ${esc(topC.medio)}`]].map(k=>`<div class="card kpi ${k[3]||''}"><div class="lbl">${k[1]}</div><div class="big">${k[0]}</div><p>${k[2]}</p></div>`).join('');
+$('#socKpis').innerHTML=[[N,'Comentarios analizados',`${NP} publicaciones · ${PLS}`],[pct(sc.Negativo,N)+'%','Negativos',sc.Negativo+' comentarios','neg'],[pct(themes[0][1],N)+'%','"Es la misma de siempre"','Tema principal'],[topC.l.toLocaleString('es-CL'),'Me gusta del comentario top',`"${esc(topC.t)}" · ${esc(topC.src)}`]].map(k=>`<div class="card kpi ${k[3]||''}"><div class="lbl">${k[1]}</div><div class="big">${k[0]}</div><p>${k[2]}</p></div>`).join('');
 bars('#temas',themes,'var(--uc)');
-const ms=[...new Set(C.map(c=>c.medio))].map(m=>{const o={Negativo:0,Neutro:0,Positivo:0};const cs=C.filter(c=>c.medio===m);cs.forEach(c=>o[c.s]++);return [m,o,cs.length]}).sort((a,b)=>b[2]-a[2]);
+const ms=[...new Set(C.map(c=>c.src))].map(m=>{const o={Negativo:0,Neutro:0,Positivo:0};const cs=C.filter(c=>c.src===m);cs.forEach(c=>o[c.s]++);return [m,o,cs.length]}).sort((a,b)=>b[2]-a[2]);
 $('#sentMedio').innerHTML=ms.map(([m,o,n])=>`<div class="bar"><span>${esc(m)}</span><div>${stack(o,n)}</div><b class="num" style="text-align:right">${n}</b></div>`).join('');
 opts('#fSent',['Negativo','Neutro','Positivo']);opts('#fTema',themes.map(t=>t[0]));opts('#fSMedio',ms.map(m=>m[0]));
 const clean=c=>!/\b(ql|kl|culia|culiao|culias|mierda|csm|ctm|chucha|cagao|cagaos|caga|ctmre|chesumare|wn|wnes|weon|webeo|weo|we4)\b/i.test(c.t)&&!/^[\p{Emoji}\s\p{P}]+$/u.test(c.t)&&c.t.length>6;
-function drawQ(){const s=$('#fSent').value,t=$('#fTema').value,m=$('#fSMedio').value;const qs=C.filter(c=>(!s||c.s===s)&&(!t||c.tema===t)&&(!m||c.medio===m)&&clean(c)).sort((a,b)=>b.l-a.l).slice(0,24);
-$('#quotes').innerHTML=qs.map(c=>`<div class="q ${c.s}"><p>"${esc(c.t)}"</p><div class="m">@usuario · ${esc(c.medio)} · ${esc(c.tema)} · ${c.l.toLocaleString('es-CL')} me gusta</div></div>`).join('')||'<p class="small">Sin comentarios para este filtro.</p>';
+function drawQ(){const s=$('#fSent').value,t=$('#fTema').value,m=$('#fSMedio').value;const qs=C.filter(c=>(!s||c.s===s)&&(!t||c.tema===t)&&(!m||c.src===m)&&clean(c)).sort((a,b)=>b.l-a.l).slice(0,24);
+$('#quotes').innerHTML=qs.map(c=>`<div class="q ${c.s}"><p>"${esc(c.t)}"</p><div class="m">@usuario · ${esc(c.src)} · ${esc(c.tema)} · ${c.l.toLocaleString('es-CL')} me gusta</div></div>`).join('')||'<p class="small">Sin comentarios para este filtro.</p>';
 $('#qNote').textContent=`Se muestran hasta 24 comentarios ordenados por "me gusta". Por privacidad, los usuarios se muestran como @usuario. Se omiten los comentarios con groserías o solo emojis, pero sí cuentan en las cifras.`}
 ['#fSent','#fTema','#fSMedio'].forEach(s=>$(s).onchange=drawQ);drawQ();
 // puma
@@ -229,13 +229,13 @@ const PM=[...new Set(P.map(c=>c.medio))];
 const mask=t=>t.replace(/\b(cagando|mierda|wea|ql|culiao)\b/gi,w=>w[0]+'*'.repeat(w.length-1));
 const rec=c=>/logo/i.test(c.t)?'Solo cambió el logo':/esfuerzo|flojo|pasi[oó]n|voluntad/i.test(c.t)?'Falta de esfuerzo o pasión':/creativ|imaginaci|dise[ñn]o/i.test(c.t)?'Falta de creatividad en el diseño':'Crítica general a la marca';
 $('#pumaLead').textContent=`De los ${N} comentarios analizados, ${P.length} nombran a Puma directamente. Son pocos, pero ${PN===P.length?'todos':PN} son negativos y responsabilizan a la marca de que la camiseta se vea igual a las anteriores.`;
-$('#pumaKpis').innerHTML=[[P.length,'Comentarios que nombran a Puma',`${pct(P.length,N)}% de los ${N} comentarios`],[pct(PN,P.length)+'%','Negativos',`${PN} de ${P.length}`,'neg'],[PL,'Me gusta acumulados',`El más votado: ${P[0].l} en ${esc(P[0].medio)}`],[PM.length,'Medios',PM.join(' · ')]].map(k=>`<div class="card kpi ${k[3]||''}"><div class="lbl">${k[1]}</div><div class="big">${k[0]}</div><p>${k[2]}</p></div>`).join('');
+$('#pumaKpis').innerHTML=[[P.length,'Comentarios que nombran a Puma',`${pct(P.length,N)}% de los ${N} comentarios`],[pct(PN,P.length)+'%','Negativos',`${PN} de ${P.length}`,'neg'],[PL,'Me gusta acumulados',`El más votado: ${P[0].l} en ${esc(P[0].src)}`],[PM.length,'Medios',PM.join(' · ')]].map(k=>`<div class="card kpi ${k[3]||''}"><div class="lbl">${k[1]}</div><div class="big">${k[0]}</div><p>${k[2]}</p></div>`).join('');
 const fun=[['Comentarios analizados',N,'var(--neu)'],['Critican el diseño o la marca',IND+P.length,'#7a8bb0'],['Nombran a Puma',P.length,'#141417']];
 $('#pumaFunnel').innerHTML=fun.map(f=>`<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${f[0]}</span><b>${f[1]} <span class="small">(${pct(f[1],N)}%)</span></b></div><div style="height:22px;background:var(--panel);border-radius:3px;overflow:hidden"><i style="display:block;height:100%;width:${Math.max(f[1]*100/N,1.5)}%;background:${f[2]}"></i></div></div>`).join('');
 bars('#pumaTemas',cnt(P.map(c=>({r:rec(c)})),'r'),'#141417');
-bars('#pumaMedios',cnt(P,'medio'),'var(--uc)');
-$('#pumaRead').innerHTML=`Las menciones a Puma son una parte chica de la conversación (${pct(P.length,N)}%), que se centró más en el humor ("Antes/Antes", el refri). Pero cuando aparece la marca, el mensaje es uno solo: <b>falta de esfuerzo y creatividad</b>. Otros ${IND} comentarios hacen la misma crítica al diseño, a "los diseñadores" o a "las marcas" sin nombrar a Puma. ${(()=>{const q=C.filter(c=>isInd(c)&&c.t&&clean(c)&&!/congel|cag/i.test(c.t)).sort((a,b)=>b.l-a.l)[0];return q?`El más votado de esos es "${esc(mask(q.t))}" (${q.l.toLocaleString('es-CL')} me gusta en ${esc(q.medio)}).`:''})()}`;
-$('#pumaQ').innerHTML=P.map(c=>`<div class="q ${c.s}"><p>"${esc(mask(c.t))}"</p><div class="m">@usuario · ${esc(c.medio)} · ${esc(rec(c))} · ${c.l.toLocaleString('es-CL')} me gusta</div></div>`).join('');
+bars('#pumaMedios',cnt(P,'src'),'var(--uc)');
+$('#pumaRead').innerHTML=`Las menciones a Puma son una parte chica de la conversación (${pct(P.length,N)}%), que se centró más en el humor ("Antes/Antes", el refri). Pero cuando aparece la marca, el mensaje es uno solo: <b>falta de esfuerzo y creatividad</b>. Otros ${IND} comentarios hacen la misma crítica al diseño, a "los diseñadores" o a "las marcas" sin nombrar a Puma. ${(()=>{const q=C.filter(c=>isInd(c)&&c.t&&clean(c)&&!/congel|cag/i.test(c.t)).sort((a,b)=>b.l-a.l)[0];return q?`El más votado de esos es "${esc(mask(q.t))}" (${q.l.toLocaleString('es-CL')} me gusta en ${esc(q.src)}).`:''})()}`;
+$('#pumaQ').innerHTML=P.map(c=>`<div class="q ${c.s}"><p>"${esc(mask(c.t))}"</p><div class="m">@usuario · ${esc(c.src)} · ${esc(rec(c))} · ${c.l.toLocaleString('es-CL')} me gusta</div></div>`).join('');
 $('#foot').innerHTML=`<b>Fuentes:</b> ${esc(D.meta.fuentes)}<br><b>Corte:</b> ${esc(D.meta.corte)}<br>Elaborado por ALTA Comunicación para PUMA Chile.`;
 </script>
 </body>

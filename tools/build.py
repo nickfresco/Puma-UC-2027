@@ -14,7 +14,7 @@ convocados = ["La Tercera", "RedGol", "Mundo Cracks", "CNN Chile", "TVN", "CHV",
 alias = {"Radio Biobío": "BioBio"}
 
 meta = dict(
-    fuentes="Grilla de Clipping PUMA (Grilla PR v25), Simbiu MediaStation para TV, radio e impresos, y comentarios públicos de Instagram de los medios clipeados (comentarios principales, revisados el 10 de diciembre de 2026).",
+    fuentes="Grilla de Clipping PUMA (Grilla PR v25), Simbiu MediaStation para TV, radio e impresos, y comentarios públicos de Instagram, TikTok, Facebook y X de los medios clipeados (comentarios principales, revisados el 10 de diciembre de 2026).",
     corte="10 de diciembre de 2026",
     sorteos=dict(posts=2, comentarios=1379, likes=1920, medios="Frecuencia Cruzada y Minuto 90"))
 D = dict(clipping=clip, comments=comments, convocados=convocados, alias=alias, meta=meta)
