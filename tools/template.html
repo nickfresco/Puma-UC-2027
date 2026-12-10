@@ -232,15 +232,6 @@ footer .mark{display:block;height:23px;width:auto}
 <section class="view on" id="resumen">
   <div class="eyebrow"><span>01</span>Resumen</div><h2><b>Lo que dejó</b> el lanzamiento</h2>
   <p class="lead" id="resLead"></p>
-  <div class="feature">
-    <div class="fx">
-      <div class="hook">El dato del lanzamiento</div>
-      <div class="huge" id="fxNum"></div>
-      <div class="say" id="fxSay"></div>
-      <p id="fxTxt"></p>
-    </div>
-    <div class="seq" id="seq"></div>
-  </div>
   <div class="grid g2" style="margin-top:18px">
     <div class="card"><h3>Notas o contenidos por plataforma</h3><p class="sub">Total de notas o contenidos clipeados</p><div id="byTipo"></div></div>
     <div class="card"><h3>Notas o contenidos por medio</h3><p class="sub">Medios con más publicaciones</p><div id="byMedio"></div></div>
@@ -382,20 +373,6 @@ bars('#pumaMedios',cnt(P,'src'),'var(--uc)');
 $('#pumaRead').innerHTML=`Las menciones a Puma son una parte chica de la conversación (${pct(P.length,N)}%), que se centró más en el humor ("Antes/Antes", el refri). Pero cuando aparece la marca, el mensaje es uno solo: <b>falta de esfuerzo y creatividad</b>. Otros ${IND} comentarios hacen la misma crítica al diseño, a "los diseñadores" o a "las marcas" sin nombrar a Puma. ${(()=>{const q=C.filter(c=>isInd(c)&&c.t&&clean(c)&&!/congel|cag/i.test(c.t)).sort((a,b)=>b.l-a.l)[0];return q?`El más votado de esos es "${esc(mask(q.t))}" (${q.l.toLocaleString('es-CL')} me gusta en ${esc(q.src)}).`:''})()}`;
 $('#pumaQ').innerHTML=P.map(c=>`<div class="q ${c.s}"><p>"${esc(mask(c.t))}"</p><div class="m">@usuario · ${esc(c.src)} · ${esc(rec(c))} · ${c.l.toLocaleString('es-CL')} me gusta</div></div>`).join('');
 
-// dato destacado + secuencia por día
-(()=>{const d9=R.filter(r=>r.fecha==='9/12/2026').length;
-$('#fxNum').innerHTML=`${pct(d9,R.length)}<small>%</small>`;
-$('#fxSay').textContent=`de la cobertura salió el mismo día del lanzamiento`;
-$('#fxTxt').textContent=`${d9} de ${R.length} notas o contenidos se publicaron el 9 de diciembre. ${pct(t1,R.length)}% salió en medios Tier 1 y ${pub.length} de los ${conv.length} medios convocados publicaron.`;
-const key=s=>s.split('/').reverse().map(x=>x.padStart(2,'0')).join('');
-const dias=[...new Set(R.map(r=>r.fecha))].sort((a,b)=>key(a)<key(b)?-1:1);
-const pc={Instagram:'#8db8ff',TikTok:'#5b8fe6',X:'#3a6fd0',Facebook:'#2a58b0',Web:'#ffffff',TV:'#d6202a',Radio:'#f08a8f',Print:'#b9bcc3'};
-const ord=Object.keys(pc), mx=Math.max(...dias.map(d=>R.filter(r=>r.fecha===d).length));
-const nm=d=>({8:'Previa',9:'Lanzamiento',10:'Día siguiente'}[d.split('/')[0]]||'');
-$('#seq').innerHTML=dias.map(d=>{const rs=R.filter(r=>r.fecha===d).sort((a,b)=>ord.indexOf(a.tipo)-ord.indexOf(b.tipo));
-return `<div class="day ${rs.length===mx?'peak':''}"><div class="w">${rs.map(r=>`<i style="--c:${pc[r.tipo]||'#888'}" title="${esc(r.medio)} · ${esc(r.tipo)}"></i>`).join('')}</div><div class="d">${rs.length}<small>${d.replace('/2026','')} · ${nm(d)}</small></div></div>`}).join('')
-+`<div class="legend">${ord.filter(k=>R.some(r=>r.tipo===k)).map(k=>`<span style="--c:${pc[k]}">${k==='Print'?'Prensa':k}</span>`).join('')}</div><div class="small" style="grid-column:1/-1;color:rgba(255,255,255,.55)">Cada cuadro es una nota o contenido, por fecha de publicación.</div>`;
-})();
 // galería
 (()=>{const G=D.galeria.map(g=>({...g,r:R.find(r=>String(r.fila)===String(g.fila))})).filter(g=>g.r);
 const cls=t=>t==='TV'?'tv':t==='Print'?'pr':'';
