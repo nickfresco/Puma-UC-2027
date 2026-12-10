@@ -155,8 +155,7 @@ select:focus-visible{outline:2px solid var(--uc2);outline-offset:1px}
 .slot ul{margin:8px 0 0;padding-left:18px}
 
 footer{border-top:1px solid var(--line);margin-top:48px;padding-top:22px;font-size:13px;color:var(--muted);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
-footer .mark{font:900 40px/1 var(--disp);color:var(--ink)}
-footer .mark i{color:var(--uc2);font-style:normal}
+footer .mark{display:block;height:23px;width:auto}
 
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:980px){
@@ -416,7 +415,7 @@ const pick=[1323,1330,1312].map(f=>G.find(g=>g.fila==f)).filter(Boolean);
 $('#mosaic').innerHTML=pick.map((g,i)=>`<figure class="m${i+1}"><img src="${esc(g.img)}" alt="Captura: ${esc(g.r.medio)}"><figcaption>${esc(g.r.medio)} · ${esc(g.r.tipo)}</figcaption></figure>`).join('');
 if(D.meta.heroFoto){$('#hero').classList.add('has-photo');$('#hero').style.setProperty('--hero',`url(${D.meta.heroFoto})`)}
 })();
-$('#foot').innerHTML=`<div><b>Fuentes:</b> ${esc(D.meta.fuentes)}<br><b>Corte:</b> ${esc(D.meta.corte)}<br>Elaborado por ALTA Comunicación para PUMA Chile.</div><div class="mark">A<i>.</i></div>`;
+$('#foot').innerHTML=`<div><b>Fuentes:</b> ${esc(D.meta.fuentes)}<br><b>Corte:</b> ${esc(D.meta.corte)}<br>Elaborado por ALTA Comunicación para PUMA Chile.</div><img class="mark" src="img/alta.png" alt="ALTA Comunicación" width="70" height="23">`;
 </script>
 </body>
 </html>
