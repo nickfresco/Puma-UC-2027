@@ -1398,5 +1398,33 @@
   "branding": "SI",
   "tier": "Tier 3",
   "historia": false
+ },
+ {
+  "fila": 1397,
+  "fecha": "10/12/2026",
+  "titulo": "#chile #futbol #uc (imagen de la nueva camiseta UC 2027)",
+  "medio": "Chilean Premier League",
+  "tipo": "Instagram",
+  "link": "https://www.instagram.com/chilean__premier/p/Dgwvi-agzYj/",
+  "usuario": "@chilean__premier",
+  "duracion": "",
+  "exclusividad": "Exclusiva",
+  "branding": "SI",
+  "tier": "Tier 3",
+  "historia": false
+ },
+ {
+  "fila": 1398,
+  "fecha": "10/12/2026",
+  "titulo": "HOY HAY STREAM - 23:30 EN VIVO: Cruzados avanza en jugadores para el 2027, la localía ante Everton por el Chile 4 y comentamos la nueva camiseta de la UC",
+  "medio": "Bruno Sampieri",
+  "tipo": "X",
+  "link": "https://x.com/BSampieri/status/2131151232207102002",
+  "usuario": "@BSampieri",
+  "duracion": "",
+  "exclusividad": "Exclusiva",
+  "branding": "SI",
+  "tier": "Tier 3",
+  "historia": false
  }
 ]
