@@ -1354,7 +1354,7 @@
   "duracion": "",
   "exclusividad": "Exclusiva",
   "branding": "SI",
-  "tier": "Tier 3",
+  "tier": "Tier 2",
   "historia": false
  },
  {
@@ -1365,6 +1365,34 @@
   "tipo": "TikTok",
   "link": "https://www.tiktok.com/@elamague.cl/video/7717662356842695956",
   "usuario": "@elamague.cl",
+  "duracion": "",
+  "exclusividad": "Exclusiva",
+  "branding": "SI",
+  "tier": "Tier 3",
+  "historia": false
+ },
+ {
+  "fila": 1395,
+  "fecha": "9/12/2026",
+  "titulo": "Camisa titular da Universidad Católica do Chile para 2027 é revelada pela PUMA",
+  "medio": "Mantos do Futebol",
+  "tipo": "Web",
+  "link": "https://mantosdofutebol.com.br/2026/12/camisa-titular-universidad-catolica-chile-2027-puma/",
+  "usuario": "",
+  "duracion": "",
+  "exclusividad": "Exclusiva",
+  "branding": "SI",
+  "tier": "Tier 3",
+  "historia": false
+ },
+ {
+  "fila": 1396,
+  "fecha": "10/12/2026",
+  "titulo": "Celebrando 90 anos, Universidad Católica apresenta nova camisa titular da Puma para a temporada 2027!",
+  "medio": "Mantos do Futebol",
+  "tipo": "Instagram",
+  "link": "https://www.instagram.com/mantosdofutebol.com.br/p/DgxKKi8G31w/",
+  "usuario": "@mantosdofutebol.com.br",
   "duracion": "",
   "exclusividad": "Exclusiva",
   "branding": "SI",
