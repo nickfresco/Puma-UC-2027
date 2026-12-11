@@ -626,7 +626,7 @@
   "duracion": "",
   "exclusividad": "Exclusiva",
   "branding": "SI",
-  "tier": "Tier 2",
+  "tier": "Tier 1",
   "historia": false
  },
  {
@@ -906,7 +906,7 @@
   "duracion": "",
   "exclusividad": "Exclusiva",
   "branding": "SI",
-  "tier": "Tier 2",
+  "tier": "Tier 1",
   "historia": false
  },
  {
@@ -1351,6 +1351,20 @@
   "tipo": "Web",
   "link": "https://lahoradekingkong.cl/noticias/juan-francisco-rossel-y-el-se-nos-danaron-las-vacaciones-mentalidad-de-una-generacion-o-una-frase-desafortunada",
   "usuario": "",
+  "duracion": "",
+  "exclusividad": "Exclusiva",
+  "branding": "SI",
+  "tier": "Tier 3",
+  "historia": false
+ },
+ {
+  "fila": 1394,
+  "fecha": "10/12/2026",
+  "titulo": "¿MOLESTIA EN LA UC POR TENER QUE SEGUIR JUGANDO? Juan Francisco Rossel lanzó una frase durante la presentación de la nueva camiseta",
+  "medio": "El Amague",
+  "tipo": "TikTok",
+  "link": "https://www.tiktok.com/@elamague.cl/video/7717662356842695956",
+  "usuario": "@elamague.cl",
   "duracion": "",
   "exclusividad": "Exclusiva",
   "branding": "SI",
