@@ -1580,5 +1580,33 @@
   "branding": "SI",
   "tier": "Tier 1",
   "historia": false
+ },
+ {
+  "exclusividad": "Exclusiva",
+  "branding": "SI",
+  "historia": false,
+  "usuario": "@meganoticias.cl",
+  "duracion": "00:01:44",
+  "fila": 1410,
+  "fecha": "11/12/2026",
+  "titulo": "@pumachile y @cruzados_oficial presentaron la nueva camiseta titular de Universidad Católica para la temporada 2027, en el marco del aniversario de los 90 años del club",
+  "medio": "Mega",
+  "tipo": "TikTok",
+  "link": "https://www.tiktok.com/@meganoticias.cl/video/7718090168938368262",
+  "tier": "Tier 1"
+ },
+ {
+  "exclusividad": "Exclusiva",
+  "branding": "SI",
+  "historia": false,
+  "usuario": "",
+  "duracion": "",
+  "fila": 1411,
+  "fecha": "11/12/2026",
+  "titulo": "«Aprendí a convivir con la frustración y entendí la importancia de escuchar mi cuerpo»",
+  "medio": "LUN",
+  "tipo": "Web",
+  "link": "https://mediastation.simbiu.es/SimbiuStore/DetalleNota?detalle=AKLYXCYXHZOFO7CTKSSMS4BZIBZS4CSOMXQXZWWNO44WFUEJPGNNFRI52LVQQXFHQ5M3IRIQ7RTLC",
+  "tier": "Tier 1"
  }
 ]

@@ -16,7 +16,7 @@ alias = {"Radio Biobío": "BioBio"}
 
 meta = dict(
     fuentes="Grilla de Clipping PUMA (Grilla PR v25), Simbiu MediaStation para TV, radio e impresos, y comentarios públicos de Instagram, TikTok, Facebook y X de los medios clipeados (comentarios principales, revisados el 10 de diciembre de 2026).",
-    corte="11 de diciembre de 2026, 15:30",
+    corte="11 de diciembre de 2026, 16:30",
     sorteos=dict(posts=2, comentarios=1379, likes=1920, medios="Frecuencia Cruzada y Minuto 90"))
 D = dict(galeria=galeria, clipping=clip, comments=comments, convocados=convocados, alias=alias, meta=meta)
 html = (B / 'tools/template.html').read_text().replace('/*DATA*/', json.dumps(D, ensure_ascii=False).replace('</', '<\\/'))
