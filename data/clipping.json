@@ -1622,5 +1622,47 @@
   "branding": "SI",
   "tier": "Tier 1",
   "historia": false
+ },
+ {
+  "exclusividad": "Exclusiva",
+  "branding": "SI",
+  "historia": false,
+  "duracion": "",
+  "tier": "Tier 3",
+  "fila": 1416,
+  "fecha": "15/12/2026",
+  "titulo": "Everton vence 3-1 a la UC en el Claro Arena y se queda con el Chile 4",
+  "medio": "Periodismo2",
+  "tipo": "Web",
+  "link": "https://mediastation.simbiu.es/SimbiuStore/DetalleNota?detalle=FYO4LGKUAPSCWISGA4X4A5ZEYDOBCHIRJKU7BU3TJUZQLT4MBGQ37IQKK572ZZLYNNS5EQO7G6N7XJD2HMV2OTG2L7OQ7DU537U6IZA",
+  "usuario": ""
+ },
+ {
+  "exclusividad": "Exclusiva",
+  "branding": "SI",
+  "historia": false,
+  "duracion": "",
+  "tier": "Tier 3",
+  "fila": 1417,
+  "fecha": "12/12/2026",
+  "titulo": "¡SORTEO DE LA UC! Gánate la camiseta nueva camiseta de la Universidad Católica de Fernando Zampedri de @pumachile, solo siguiendo estos pasos para participar",
+  "medio": "Adictos por el Fútbol",
+  "tipo": "Instagram",
+  "link": "https://www.instagram.com/p/Dg2oIc-RE8T/",
+  "usuario": "@adictosporelfutbollll"
+ },
+ {
+  "exclusividad": "Exclusiva",
+  "branding": "SI",
+  "historia": false,
+  "duracion": "",
+  "tier": "Tier 3",
+  "fila": 1418,
+  "fecha": "12/12/2026",
+  "titulo": "¡SORTEO DE LA UC! Gánate la camiseta nueva camiseta de la Universidad Católica de Fernando Zampedri de @pumachile, solo siguiendo estos pasos para participar",
+  "medio": "Somos la Cábala",
+  "tipo": "Instagram",
+  "link": "https://www.instagram.com/p/Dg2oIc-RE8T/",
+  "usuario": "@somoslacabala"
  }
 ]
